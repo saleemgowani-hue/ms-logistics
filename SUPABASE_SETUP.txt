@@ -1,0 +1,27 @@
+ONLINE VERSION KE LIYE (Supabase + Streamlit Cloud)
+===================================================
+1. Supabase (jo project Jai Bajrang ke liye hai wahi chalega) > SQL Editor > New query > ye paste karke Run karein:
+
+   create table if not exists public.lr_mslogistics (
+     lr_no text primary key,
+     data text not null,
+     updated timestamptz default now()
+   );
+   alter table public.lr_mslogistics enable row level security;
+   grant usage on schema public to service_role;
+   grant all on table public.lr_mslogistics to service_role;
+
+2. GitHub par naya repo banakar is folder ki saari files daalein (.github aur .streamlit folder bhi).
+3. share.streamlit.io > New app > repo chunein > app.py > Advanced settings > Secrets mein:
+
+   GEMINI_API_KEY = "..."
+   SUPABASE_URL = "https://xxxx.supabase.co"
+   SUPABASE_KEY = "service_role ya sb_secret_ wali key"
+   SUPABASE_TABLE = "lr_mslogistics"
+   QR_SECRET = "koi-bhi-lamba-gupt-shabd"
+   # MASTER_PASSWORD = "..."     (password bhool jaane par kaam aata hai)
+
+4. App jaagti rahe: GitHub repo > Settings > Secrets and variables > Actions mein APP_URL (app ka link),
+   SUPABASE_URL aur SUPABASE_KEY daalein. Actions tab > "Keep M.S. Logistics Voice LR awake" > Run workflow se jaanch lein.
+
+Dhyaan: secret key GitHub par kabhi na daalein, sirf Secrets mein.
