@@ -1130,7 +1130,7 @@ def make_pdf(d):
             T(826, y_, lab, 10.5); L(890, y_, 950, y_, 0.8, [0.9, 1.6]); T(954, y_, "%", 10.5)
             if show and p_:
                 V(920, y_ - 3, f"{p_:g}", 10, "c", 60); V(1196, y_ + 2, inr(a_), 12, "r", 200)
-        T(832, 1438, "Grand Total", 11.5, maxw=146); V(1196, 1441, money(tot["gross"]), 14, "r", 202)
+        T(832, 1440, "Grand Total", 15.5, maxw=146); V(1196, 1443, money(tot["gross"]), 20, "r", 202)   # bada aur bold
         # ---------- e-way bill ----------
         T(354, 1316, "E WAY BILL No.", 10); L(356, 1376, 803, 1376, 0.9, [2.2, 1.4])
         ew = re.sub(r"\s+", "", str(d.get("ewaybill") or ""))
@@ -1830,7 +1830,7 @@ def make_bill_pdf(d, b):
                     if v:
                         T(940, y1 - 6, f"{v:.2f}", 9.5, TR, "r", 66)
                     L(766, y1, 944, y1, 0.7)
-                T(769, 1106, "Grand Total", 10.5); T(940, 1106, f"{tc['grand']:.2f}", 10.5, al="r", maxw=66)
+                T(769, 1107, "Grand Total", 12); T(940, 1107, f"{tc['grand']:.2f}", 12.5, al="r", maxw=64)   # bada aur bold
                 # ---------- bank + QR ----------
                 if tc["rcm"]:
                     T(75, 1110, f"GST payable by recipient under Reverse Charge (RCM) @ {tc['rcm']:g}%", 8.5, maxw=520)
